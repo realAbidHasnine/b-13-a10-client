@@ -1,8 +1,9 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/Components/Navbar";
+import Navbar from "@/Components/NavBar";
 import Footer from "@/Components/Footer";
 import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 // import { MusicProvider } from "@/Contexts/BgMusicProvider";
 
 export default function RootLayout({ children }) {
