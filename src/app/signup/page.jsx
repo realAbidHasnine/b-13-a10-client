@@ -48,10 +48,10 @@ const SignUpPage = () => {
         const bloodGroup = form.blood_group.value;
         const district = form.district.value;
         const upazila = form.upazila.value;
-        const avatarFile = form.avatar.files[0];
+        const avatarUrl = form.avatar.value;
 
-        if (!avatarFile) {
-            setValidationError("Please select a profile avatar.");
+        if (!avatarUrl) {
+            setValidationError("Please enter a profile avatar URL.");
             return;
         }
 
@@ -67,23 +67,6 @@ const SignUpPage = () => {
 
         try {
             setLoading(true);
-
-            // Upload image to ImgBB
-            const formData = new FormData();
-            formData.append("image", avatarFile);
-            
-            const imgBBUrl = `https://api.imgbb.com/1/upload?key=${process.env.NEXT_PUBLIC_IMGBB_API_KEY}`;
-            const uploadRes = await fetch(imgBBUrl, {
-                method: "POST",
-                body: formData
-            });
-
-            if (!uploadRes.ok) {
-                throw new Error("Failed to upload image to ImgBB.");
-            }
-            
-            const uploadData = await uploadRes.json();
-            const avatarUrl = uploadData.data.display_url;
 
             const { data, error } = await authClient.signUp.email({
                 email,
@@ -204,18 +187,21 @@ const SignUpPage = () => {
                             </div>
                         </div>
 
-                        {/* Avatar Image Upload */}
+                        {/* Avatar Image URL Input */}
                         <div className="form-control">
                             <label className="label py-1">
-                                <span className="label-text font-semibold text-xs text-base-content/85">Profile Avatar</span>
+                                <span className="label-text font-semibold text-xs text-base-content/85">Profile Avatar Link (imgBB/direct image link)</span>
                             </label>
-                            <input
-                                type="file"
-                                name="avatar"
-                                accept="image/*"
-                                className="file-input file-input-bordered w-full rounded-xl bg-base-50 focus-within:outline-red-500 text-sm"
-                                required
-                            />
+                            <div className="input input-bordered flex items-center gap-3 rounded-xl bg-base-50 focus-within:outline-red-500">
+                                <FaLink className="text-base-content/40 text-sm" />
+                                <input
+                                    type="url"
+                                    name="avatar"
+                                    placeholder="https://i.ibb.co/..."
+                                    className="grow text-sm bg-transparent border-none focus:outline-none"
+                                    required
+                                />
+                            </div>
                         </div>
 
                         {/* Blood Group & District in Row */}
