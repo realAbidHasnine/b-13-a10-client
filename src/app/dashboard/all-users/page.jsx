@@ -148,7 +148,7 @@ const AllUsersPage = () => {
             </thead>
             <tbody>
               {users.map((user) => (
-                <tr key={user.id} className="hover:bg-base-50/50 transition-colors">
+                <tr key={user._id || user.id} className="hover:bg-base-50/50 transition-colors">
                   <td className="py-4 pl-6">
                     <div className="avatar">
                       <div className="w-10 h-10 rounded-full bg-base-200">
@@ -184,13 +184,13 @@ const AllUsersPage = () => {
                       <ul tabIndex={0} className="dropdown-content menu menu-sm z-[1] p-2 shadow-2xl bg-base-100 rounded-2xl w-48 border border-base-250">
                         {user.status === "active" ? (
                           <li>
-                            <button onClick={() => handleUpdateStatus(user.id, "blocked")} className="text-red-600 font-semibold hover:bg-red-50 flex items-center gap-2">
+                            <button onClick={() => handleUpdateStatus(user._id || user.id, "blocked")} className="text-red-600 font-semibold hover:bg-red-50 flex items-center gap-2">
                               <FaUserSlash className="text-xs" /> Block User
                             </button>
                           </li>
                         ) : (
                           <li>
-                            <button onClick={() => handleUpdateStatus(user.id, "active")} className="text-emerald-600 font-semibold hover:bg-emerald-50 flex items-center gap-2">
+                            <button onClick={() => handleUpdateStatus(user._id || user.id, "active")} className="text-emerald-600 font-semibold hover:bg-emerald-50 flex items-center gap-2">
                               <FaUserCheck className="text-xs" /> Unblock User
                             </button>
                           </li>
@@ -198,7 +198,7 @@ const AllUsersPage = () => {
                         
                         {user.role !== "volunteer" && (
                           <li>
-                            <button onClick={() => handleUpdateRole(user.id, "volunteer")} className="text-blue-600 font-semibold hover:bg-blue-50 flex items-center gap-2">
+                            <button onClick={() => handleUpdateRole(user._id || user.id, "volunteer")} className="text-blue-600 font-semibold hover:bg-blue-50 flex items-center gap-2">
                               <FaUserEdit className="text-xs" /> Make Volunteer
                             </button>
                           </li>
@@ -206,7 +206,7 @@ const AllUsersPage = () => {
 
                         {user.role !== "admin" && (
                           <li>
-                            <button onClick={() => handleUpdateRole(user.id, "admin")} className="text-purple-600 font-semibold hover:bg-purple-50 flex items-center gap-2">
+                            <button onClick={() => handleUpdateRole(user._id || user.id, "admin")} className="text-purple-600 font-semibold hover:bg-purple-50 flex items-center gap-2">
                               <FaUserShield className="text-xs" /> Make Admin
                             </button>
                           </li>
