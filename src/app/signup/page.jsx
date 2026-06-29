@@ -10,6 +10,7 @@ import { districts, upazilas } from '@/lib/geocode';
 
 const SignUpPage = () => {
     const router = useRouter();
+    const { data: session, isPending } = authClient.useSession();
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [validationError, setValidationError] = useState("");
@@ -19,6 +20,20 @@ const SignUpPage = () => {
     const [selectedDistrict, setSelectedDistrict] = useState("");
     const [filteredUpazilas, setFilteredUpazilas] = useState([]);
     const [selectedUpazila, setSelectedUpazila] = useState("");
+
+    useEffect(() => {
+        if (!isPending && session?.user) {
+            router.push('/dashboard');
+        }
+    }, [session, isPending, router]);
+
+    if (isPending) {
+        return (
+            <div className="min-h-[calc(100vh-68px)] flex items-center justify-center bg-base-200/40 py-10 px-4">
+                <span className="loading loading-spinner loading-lg text-red-600"></span>
+            </div>
+        );
+    }
 
     // Update Upazilas when District changes
     useEffect(() => {

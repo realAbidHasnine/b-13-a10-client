@@ -2,15 +2,30 @@
 import { authClient } from '@/lib/auth-client';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { FaEnvelope, FaLock, FaEye, FaEyeSlash, FaExclamationCircle } from 'react-icons/fa';
 import { toast } from 'react-toastify';
 
 const LoginPage = () => {
     const router = useRouter();
+    const { data: session, isPending } = authClient.useSession();
     const [showPassword, setShowPassword] = useState(false);
     const [validationError, setValidationError] = useState("");
     const [loading, setLoading] = useState(false);
+
+    useEffect(() => {
+        if (!isPending && session?.user) {
+            router.push('/dashboard');
+        }
+    }, [session, isPending, router]);
+
+    if (isPending) {
+        return (
+            <div className="min-h-[calc(100vh-68px)] flex items-center justify-center bg-base-200/40 py-10 px-4">
+                <span className="loading loading-spinner loading-lg text-red-600"></span>
+            </div>
+        );
+    }
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -22,7 +37,8 @@ const LoginPage = () => {
 
         const { data, error } = await authClient.signIn.email({
             email: credentials.email,
-            password: credentials.password
+            password: credentials.password,
+            callbackURL: "/dashboard"
         });
 
         if (data) {
