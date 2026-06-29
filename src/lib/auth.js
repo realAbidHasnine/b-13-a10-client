@@ -7,6 +7,7 @@ const client = new MongoClient(process.env.MONGODB_URI);
 const db = client.db("blooddonation"); // New database name as requested
 
 export const auth = betterAuth({
+    baseURL: process.env.BETTER_AUTH_URL || "http://localhost:3000",
     database: mongodbAdapter(db, {
         client
     }),
